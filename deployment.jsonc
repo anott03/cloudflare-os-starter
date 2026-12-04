@@ -68,7 +68,7 @@
   // "admins" gates /admin in every sign-in method.
   // Reference: docs/customization.md#sign-in-methods
   "access": {
-    "issuer": "https://tight-sea-8b0b.cloudflareaccess.com",
+    "issuer": "https://amitavnott.cloudflareaccess.com",
     "audience": "1b6ed034095861dcd384bbbad2f1c01d639d793de4c62434e4a7a73449b7e295",
     "admins": ["amitavn@pm.me"]
   },
