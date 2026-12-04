@@ -63,6 +63,10 @@ class TestQueue extends RpcTarget implements ApprovalQueue {
   }
   async getGitCache(): Promise<GitCache> { throw new Error("Git cache not used."); }
   async bindHook(): Promise<void> { throw new Error("Hooks not used."); }
+  async getFetcher(): Promise<never> { throw new Error("Fetcher not used."); }
+  async requireLive(): Promise<void> {}
+  async watchSession(): Promise<never> { throw new Error("Session watching not used."); }
+  async getExecutionId(): Promise<undefined> { return undefined; }
 }
 
 export type Outcome<T> = { ok: T } | { error: string };

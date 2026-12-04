@@ -101,7 +101,7 @@ describe("checkout staging on a real Gatekeeper facet", () => {
     expect(value(await stub.list())).toHaveLength(1);
     const queued = (await stub.audit()).queued;
     expect(queued).toHaveLength(1);
-    expect(queued[0].description.autoApprovable).toBeUndefined();
+    expect(queued[0].description.autoApprovable).toBe(false);
     expect(queued[0].description.actionKind).toBeUndefined();
     expect(queued[0].description.title).toBe("Computer: cancel in Seeded");
     expect(await stub.apply(queued[0].id)).toEqual({ ok: undefined });

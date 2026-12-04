@@ -1,5 +1,5 @@
 import { RpcTarget } from "cloudflare:workers";
-import type { GitPullStatus, GitPullTransfer } from "@gadgets/workshop-shared/gatekeeper";
+import type { GitPullStatus, GitPullTransfer, GitShallowInfo } from "@gadgets/workshop-shared/gatekeeper";
 
 const HEADER_BYTES = 12;
 const TRAILER_BYTES = 20;
@@ -45,6 +45,10 @@ class PackTransfer extends RpcTarget implements GitPullTransfer {
 
   async status(): Promise<GitPullStatus> {
     return this.#status;
+  }
+
+  async shallowInfo(): Promise<GitShallowInfo> {
+    return { shallow: [], unshallow: [] };
   }
 
   [Symbol.dispose](): void {

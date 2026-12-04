@@ -180,7 +180,7 @@ export class ComputerGatekeeper extends DurableObject<Cloudflare.Env, AccountPro
       const description: ActionDescription = {
         title: `Computer: ${operation.kind} in ${sandbox.name}`,
         description: details.description,
-        implementsRevert: false, awaitDecision: true,
+        implementsRevert: false, awaitDecision: true, autoApprovable: false,
       };
       if (details.fields.length > 0) description.fields = details.fields;
       if (details.complete) description.descriptionIsComplete = true;
